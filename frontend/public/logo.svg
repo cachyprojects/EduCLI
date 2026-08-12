@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 0 440 220" width="440" height="220">
+  <defs>
+    <!-- Filtry: Głębia (Shadow) i Mocne Neony (Glow) dla CLI -->
+    <filter id="shadow3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="glowHeavy" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="blur1" />
+      <feGaussianBlur stdDeviation="32" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glowLight" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradienty: Szklane 'Edu' i Neonowe 'CLI' -->
+    <linearGradient id="glassEdu" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="neonCLI" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    
+    <!-- Gradienty dla trybu jasnego (PWA prefers-color-scheme: light) -->
+    <linearGradient id="glassEduLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="neonCLILight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="50%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsługa trybów Jasny/Ciemny -->
+  <style type="text/css">
+    @media (prefers-color-scheme: light) {
+      .edu-text { fill: url(#glassEduLight) !important; }
+      .cli-neon { fill: url(#neonCLILight) !important; }
+      .cli-glow-h { filter: blur(8px) !important; opacity: 0.4 !important; }
+      .cli-glow-l { filter: blur(4px) !important; opacity: 0.5 !important; }
+      .cli-core { fill: #0f172a !important; }
+      .sub-text { fill: #475569 !important; }
+    }
+  </style>
+
+  <!-- Główna grupa wyśrodkowana w viewBox (400x, 105y) -->
+  <g transform="translate(400, 105)">
+    
+    <!-- Główny napis EduCLI -->
+    <g font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="110" letter-spacing="-2">
+      
+      <!-- Słowo "Edu" -->
+      <text x="-2" y="0" text-anchor="end" dominant-baseline="central" fill="url(#glassEdu)" filter="url(#shadow3d)" class="edu-text">Edu</text>
+      
+      <!-- Słowo "CLI" -->
+      <text x="2" y="0" text-anchor="start" dominant-baseline="central" fill="url(#neonCLI)" filter="url(#glowHeavy)" opacity="0.6" class="cli-neon cli-glow-h">CLI</text>
+      <text x="2" y="0" text-anchor="start" dominant-baseline="central" fill="url(#neonCLI)" filter="url(#glowLight)" opacity="0.9" class="cli-neon cli-glow-l">CLI</text>
+      <text x="2" y="0" text-anchor="start" dominant-baseline="central" fill="url(#neonCLI)" filter="url(#shadow3d)" class="cli-neon">CLI</text>
+      <text x="2" y="0" text-anchor="start" dominant-baseline="central" fill="#ccfbf1" class="cli-core">CLI</text>
+      
+    </g>
+
+    <!-- Subtitle: OPEN - SOURCE -->
+    <!-- Ustawienie x="2" optycznie i idealnie centruje napis pomiędzy Edu a CLI kompensując spacje -->
+    <text x="2" y="62" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="18" fill="#9ca3af" class="sub-text">OPEN - SOURCE</text>
+    
+  </g>
+</svg>

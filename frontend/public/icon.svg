@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Style CSS z obsługą trybów Jasny/Ciemny -->
+    <style type="text/css">
+      /* --- KOLORY DOMYŚLNE (DLA TRYBU CIEMNEGO) --- */
+      :root {
+        --text-color-core: #ccfbf1; /* Miętowy biały rdzeń */
+        --glow-color: url(#neonGlowGradDark); /* Gradientowy glow */
+        --glow-opacity-heavy: 0.8;
+        --glow-opacity-light: 0.9;
+        --blur-heavy: 24px;
+        --blur-light: 12px;
+      }
+
+      /* --- STYLE DLA TRYBU JASNEGO (iOS PREFERS JASNĄ TARczę) --- */
+      @media (prefers-color-scheme: light) {
+        :root {
+          --text-color-core: #1e293b; /* Ciemnogranatowy rdzeń */
+          --glow-color: url(#neonGlowGradLight); /* Ciemniejszy, nasycony gradient glow */
+          --glow-opacity-heavy: 0.4; /* Drastycznie mniejsza poświata */
+          --glow-opacity-light: 0.5;
+          --blur-heavy: 8px; /* Ostrzejsze krawędzie */
+          --blur-light: 4px;
+        }
+      }
+
+      /* Klasy przypisane do elementów */
+      .cli-text { font-family: system-ui, -apple-system, sans-serif; font-weight: 900; font-size: 280px; letter-spacing: -4px; text-anchor: middle; dominant-baseline: central; }
+      .core { fill: var(--text-color-core); }
+      .glow-h { fill: var(--glow-color); filter: blur(var(--blur-heavy)); opacity: var(--glow-opacity-heavy); }
+      .glow-l { fill: var(--glow-color); filter: blur(var(--blur-light)); opacity: var(--glow-opacity-light); }
+    </style>
+
+    <!-- Gradient podświetlenia (CIEMNY - Neonowy) -->
+    <linearGradient id="neonGlowGradDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+
+    <!-- Gradient podświetlenia (JASNY - Nasycony/Ciemny) -->
+    <linearGradient id="neonGlowGradLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f766e"/> /* Ciemny turkus */
+      <stop offset="50%" stop-color="#1e3a8a"/> /* Ciemny niebieski */
+      <stop offset="100%" stop-color="#7e22ce"/> /* Ciemny fiolet */
+    </linearGradient>
+  </defs>
+
+  <!-- Grupa wyśrodkowana (256, 256) -->
+  <g transform="translate(256, 256)">
+    
+    <!-- 1. Warstwa: Mocne rozmycie tła (Glow Heavy) -->
+    <text x="0" y="0" class="cli-text glow-h">CLI</text>
+    
+    <!-- 2. Warstwa: Średnie rozmycie (Glow Light) -->
+    <text x="0" y="0" class="cli-text glow-l">CLI</text>
+    
+    <!-- 3. Warstwa: Jasny/Ciemny rdzeń (CLI Core) -->
+    <text x="0" y="0" class="cli-text core">CLI</text>
+
+  </g>
+</svg>
